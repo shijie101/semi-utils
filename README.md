@@ -1,318 +1,90 @@
-# semi-utils
+# Semi-Utils Desktop · v1 图形版
 
-> [![hugo-papermod](https://img.shields.io/badge/Semi--Utils-@LeslieVan-red)](https://github.com/leslievan/semi-utils)
-> [![download](https://img.shields.io/github/downloads/leslievan/semi-utils/total.svg)](https://github.com/leslievan/semit-utils/releases)
-> [![release](https://img.shields.io/github/v/release/leslievan/semi-utils)](https://github.com/leslievan/semi-utils/releases)
-> [![license](https://img.shields.io/github/license/leslievan/semi-utils)](https://github.com/leslievan/semi-utils/blob/master/LICENSE)
-> ![language](https://img.shields.io/github/languages/top/leslievan/semi-utils?color=orange)
->
-> **这是一个用于给照片批量添加水印、处理照片像素比、图像色彩和质量的工具。**
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-orange.svg)](LICENSE)
 
-如果您觉得程序对您有所帮助的话，可以点击 [Sponsor](https://cdn.lsvm.xyz/wechat.jpg) 按钮请作者喝杯咖啡，谢谢！
+**非官方衍生版**：以 [leslievan/semi-utils](https://github.com/leslievan/semi-utils) 的 **v1（build 1521）** 为内核，加上清晰易用的 Windows 桌面图形界面、实时预览和视频制作页。原作者未对本项目背书，本项目也不代表上游官方发布。
 
+![Semi-Utils v1 图形版主界面](docs/screenshot-main.png)
 
-## 开发文档
+## 这次改了什么
 
-**[Wiki](../../wiki)**
+- 保留 v1 原版内核、10 种布局、字体、Logo 和素材；原版 Python 处理代码未修改。
+- 新增 PySide6 桌面界面：双击 `Semi-Utils.exe`，不用命令行、不用编辑 YAML。
+- 左侧（桌面版为下方大图）实时预览：每改一项设置，就重新执行原版预览渲染。预览固定使用**空白示例图 + 内置示例 EXIF**，不会读取或改动你的照片。
+- 右侧「外观设置」：四角文字、Logo、自定义配色/粗体、字号、白色边框、等效焦距、阴影、按比例填充。
+- 底栏显示已发现数量、处理进度、成功/失败和失败文件名；`input` → `output` 依旧固定为本目录，不提供文件夹选择器。
+- 独立「制作视频」页：把 `output` 根目录的 JPG/JPEG 做成 4K MP4，可设每张停留秒数并自动使用 `output\bgm.mp3`。**发布包不内置 ffmpeg**。
+- 图片质量固定为原版最高值 100，没有没必要的质量滑块。
+- 外观设置自动存回 `config.yaml`，下次启动保留；「恢复默认」回到 build 1521 的默认配置。
 
-## 效果展示
+## 下载与使用
 
-||||
-|-|-|-|
-|![](images/1.jpeg)|![](images/2.jpeg)|![](images/3.jpeg)|
-|![](images/4.jpeg)|![](images/5.jpeg)|![](images/6.jpeg)|
-|![](images/7.jpeg)|![](images/8.jpeg)|![](images/9.jpeg)|
+1. 从 [Releases](https://github.com/shijie101/semi-utils/releases/latest) 下载 `Semi-Utils-v1-build1521-win64.zip` 并**解压整个文件夹**。
+2. 把要处理的 JPG / JPEG / PNG 照片直接放进 `Semi-Utils\input` 的**根层**（v1 不递归子文件夹）；`.jpeg` 与对应大写扩展也可用。
+3. 双击 `Semi-Utils.exe`。选布局、调外观，然后点「开始处理 · N 张」。
+4. 成品出现在 `Semi-Utils\output`，文件名与输入相同。**v1 没有跳过已有文件：同名成品会被覆盖。**
 
+> Windows 首次运行未签名的本地打包程序时，SmartScreen 可能提示「更多信息 → 仍要运行」。如果介意，可以先核对 Release 页面给出的 SHA-256。
 
-## 使用方法
+### 制作视频
 
-> **简要步骤**
->
-> ![](images/steps.png)
+切到顶部的「制作视频」。它只读取 `output` 根层的 JPG/JPEG（PNG 不参与），按文件名排序，输出 `output\年月日时分秒.mp4`：3840×2160、24 fps、H.264、白底补齐。
 
-### Windows
+- 可设每张照片停留秒数（原版 `video_gap_time`，默认 2 秒）。
+- 把 `bgm.mp3` 放进 `output`，生成时会自动合入音轨；没有则输静音视频。
+- ffmpeg **没有**打包进发布包，也不会自动下载。若没检测到，把 `ffmpeg.exe` 放到 `Semi-Utils\bin\ffmpeg.exe`，或让它所在目录在系统 PATH 中，再点「重新检测」。没有 ffmpeg 不影响照片水印。
 
-- 点击[Release](https://github.com/leslievan/semi-utils/releases) 可直接下载压缩包，其中包含可执行文件 `main.exe`、配置文件 `config.yaml`、输入文件夹 `input` 和输出文件夹 `output`。
-- 解压压缩包，比如解压到 `D:\semi-utils`
-- 将需要添加水印的图片复制到 `D:\semi-utils\input` 文件夹中
-- 双击 `D:\semi-utils\main.exe` 运行程序
-- 按照提示输入 `y或回车` 开始执行
-- 处理好的图片存放在 `D:\semi-utils\output` 中
+## 外观设置与原版一致的范围
 
----
+界面会按原版真实生效范围启用控件，不适用的项会灰掉并标注原因，而不是假装可调。
 
-### macOS/Linux
+- **布局（10 个）**：标准水印、标准水印 · Logo 居右、黑红配色、黑红配色 · Logo 居右、自定义水印、1:1 填充、简洁、背景模糊、背景模糊 + 白框、白色边框。
+- **四角文字（16 个）**：相机型号、相机厂商、镜头型号、拍摄参数、拍摄时间、拍摄日期、文件名、日期 + 文件名、日期时间 + 文件名、相机型号 + 镜头型号、相机厂商 + 相机型号、镜头厂商 + 镜头型号、总像素、地理信息、自定义文字、不显示。四个角可分别选择；选「自定义文字」才出现输入框。只有 5 种水印布局使用四角文字。
+- **仅「自定义水印」可调**：显示 Logo、Logo 左/右位置、背景色、四角颜色和粗体。其它布局保留原版固定预设，但「默认 Logo」仍对所有水印布局生效。折叠的「自定义外观」可以展开调色。
+- **更多设置**：白色边框开关 + 宽度 0–30、等效焦距、阴影、按原比例填充、字号/间距（常规与粗体，各 1–3 级）。它们按原版规则适用。
+- **预览与成品**：预览走原版渲染链；为了交互流畅，只在预览里用较快的 Pillow BOX 降采样，并缓存示例 EXIF。真正写入 `output` 的成品仍走原版 LANCZOS、质量 100。
+- **兼容性修补**：界面层重建原版处理器，让「等效焦距」「自定义水印 Logo 位置」等设置确实刷新；修复 v1 带 BGM 时临时文件未替换最终成品的问题；在批量开始前串行预热 ExifTool；打包后的处理为线程池并逐文件报告错误。原版 raw image processor / config / video code 未改。
 
-#### 使用 git
+## 目录
 
-- **安装需要的依赖（正式运行前执行一次即可）**
-
-  打开命令行/终端，输入：
-
-  ```shell
-  # 使用 git 将代码下载到本地，比如 ~/semi-utils，如果要下载到其他路径替换掉下面命令中的路径即可
-  git clone --depth 1 https://github.com/leslievan/semi-utils.git ~/semi-utils
-  cd ~/semi-utils
-  chmod +x install.sh
-  ./install.sh
-  ```
-
-  > 你可以按下 command+空格键，打开 Spotlight 搜索栏，在搜索栏中输入 `终端` 即可。
-  >
-  > 如果命令运行出错可以参考 [常见问题](#常见问题)。
-
-- 将需要添加水印的图片复制到 `~/semi-utils/input` 文件夹中
-
-- 打开命令行/终端，输入
-
-   ```shell
-   cd ~/semi-utils
-   python3 ~/semi-utils/main.py
-   ```
-
-- 按照提示输入 `y或回车` 开始执行
-
-- 处理好的图片存放在 `~/semi-utils/output` 中
-
-#### 手动下载
-
-<details>
-<summary>点击展开</summary>
-
-- 下载[源码](http://file.lsvm.xyz/semi-utils-latest-source.zip)后解压，比如解压到 `~/semi-utils`，路径需要自行替换。
-
-   > 你可以右键单击解压后的文件夹，按住 Opt 键-选择将xxx拷贝为路径名称 ，用剪贴板中的实际路径替换下面命令中的 `~/semi-utils`.
-
-- **安装需要的依赖（正式运行前执行一次即可）**
-
-   打开命令行/终端，输入：
-
-   ```shell
-   cd ~/semi-utils
-   chmod +x install.sh
-   ./install.sh
-   ```
-
-   > 你可以按下 command+空格键，打开 Spotlight 搜索栏，在搜索栏中输入 `终端` 即可。
-   >
-   > 如果命令运行出错可以参考 [常见问题](#常见问题)。
-
-- 将需要添加水印的图片复制到 `~/semi-utils/input` 文件夹中
-
-- 打开命令行/终端，输入
-
-   ```shell
-   cd ~/semi-utils
-   python3 ~/semi-utils/main.py
-   ```
-
-- 按照提示输入 `y或回车` 开始执行
-
-- 处理好的图片存放在 `~/semi-utils/output` 中
-
-
-</details>
-
-## 配置项
-
-通过 `config.yaml` 配置。
-
-<details>
-<summary>点击展开</summary>
-
-```yaml
-base:
-  alternative_bold_font: ./fonts/Roboto-Medium.ttf
-  alternative_font: ./fonts/Roboto-Regular.ttf
-  # 粗体
-  bold_font: ./fonts/AlibabaPuHuiTi-2-85-Bold.otf
-  # 粗体字体大小
-  bold_font_size: 1
-  # 常规字体
-  font: ./fonts/AlibabaPuHuiTi-2-45-Light.otf
-  # 常规字体大小
-  font_size: 1
-  # 输入文件夹
-  input_dir: ./input
-  # 输出文件夹
-  output_dir: ./output
-  # 输出图片质量，如果你觉得输出图片的体积过大，比如一张20M的图片，处理后变成了40M，那么你可以通过适当降低输出质量来减小图片体积
-  quality: 100
-global: # 全局设置，你可以在命令行中通过【更多设置】来修改这些设置
-  focal_length:
-    # 是否使用等效焦距
-    use_equivalent_focal_length: false
-  padding_with_original_ratio:
-    # 是否使用原始图片的宽高比来填充白边
-    enable: false
-  shadow:
-    # 是否使用阴影
-    enable: false
-  white_margin:
-    # 是否使用白边
-    enable: true
-    # 白边宽度
-    width: 3
-layout:
-  # 背景颜色，仅在布局为 normal（自定义）时有效
-  background_color: '#ffffff'
-  elements:
-    # 左下角元素
-    left_bottom:
-      # 左下角文字颜色，仅在布局为 normal（自定义）时有效
-      color: '#757575'
-      # 是否使用粗体，仅在布局为 normal（自定义）时有效
-      is_bold: false
-      # 左下角文字内容，可选项参考下表
-      name: Model
-    # 下面三个元素的设置和上面是类似的
-    left_top:
-      color: '#212121'
-      is_bold: true
-      name: LensModel
-    right_bottom:
-      color: '#757575'
-      is_bold: false
-      name: Datetime
-      value: Photo by NONE
-    right_top:
-      color: '#212121'
-      is_bold: true
-      name: Param
-  # 是否使用 Logo，仅在布局为 normal（自定义）时有效，可选项为 true、false
-  logo_enable: false
-  # Logo 位置，仅在布局为 normal（自定义）时有效，可选项为 left、right
-  logo_position: left
-  # 布局类型，可选项参考下表，你可以在命令行中通过【布局】来修改它
-  type: watermark_right_logo
-logo:
-  makes:
-    canon: # 标识，用户自定义，不要重复
-      id: Canon # 厂商名称，从 exif 信息中获取，和 exif 信息中的 Make 字段一致即可
-      path: ./logos/canon.png # Logo 路径
-    # 下同
-    fujifilm:
-      id: FUJIFILM
-      path: ./logos/fujifilm.png
-    hasselblad:
-      id: HASSELBLAD
-      path: ./logos/hasselblad.png
-    huawei:
-      id: HUAWEI
-      path: ./logos/xmage.jpg
-    leica:
-      id: leica
-      path: ./logos/leica_logo.png
-    nikon:
-      id: NIKON
-      path: ./logos/nikon.png
-    olympus:
-      id: Olympus
-      path: ./logos/olympus_blue_gold.png
-    panasonic:
-      id: Panasonic
-      path: ./logos/panasonic.png
-    pentax:
-      id: PENTAX
-      path: ./logos/pentax.png
-    ricoh:
-      id: RICOH
-      path: ./logos/ricoh.png
-    sony:
-      id: SONY
-      path: ./logos/sony.png
-
+```text
+Semi-Utils/
+├─ Semi-Utils.exe        唯一一个顶层可执行文件
+├─ config.yaml           原版配置（设置自动保存）
+├─ input/                放待处理照片（根层）
+├─ output/               成品与可选 bgm.mp3
+├─ fonts/  logos/        原版字体与品牌 Logo
+├─ exiftool/             读取 EXIF 的原版 ExifTool 12.60 发布版
+├─ _internal/            PySide6 / Python / 资源等运行库，勿删
+├─ licenses/             第三方许可证原文
+├─ docs/                 截图
+├─ LICENSE               Apache License 2.0
+├─ NOTICE                上游署名与本衍生版说明
+└─ THIRD_PARTY_NOTICES.md
 ```
 
-### Layout.Element.Name 可选项
+首次运行会生成 `logs/`（运行日志与错误详情）。`config.yaml` 里的 input/output 固定为 `./input` 与 `./output`。
 
-| 可选项                   | 描述                             |
-|-------------------------|----------------------------------|
-| Model                   | 相机型号(eg. Nikon Z7)            |
-| Make                    | 相机厂商(eg. Nikon)               |
-| LensModel               | 镜头型号(eg. Nikkor 24-70 f/2.8)  |
-| Param                   | 拍摄参数(eg. 50mm f/1.8 1/1000s ISO 100) |
-| Datetime                | 拍摄时间(eg. 2023-01-01 12:00)   |
-| Date                    | 拍摄日期(eg. 2023-01-01)         |
-| Custom                  | 自定义                           |
-| None                    | 无                               |
-| LensMake_LensModel      | 镜头厂商 + 镜头型号(eg. Nikon Nikkor 24-70 f/2.8) |
-| CameraModel_LensModel   | 相机型号 + 镜头型号(eg. Nikon Z7 Nikkor 24-70 f/2.8) |
-| TotalPixel              | 总像素(MP)                       |
-| CameraMake_CameraModel | 相机厂商 + 相机型号(eg. DJI FC123) |
+## 从源码运行 / 构建
 
-### Layout.Type 可选项
+需要 64 位 Windows、Python 3.13（本次构建使用 3.13.17）。
 
-| 可选项                      | 描述                                   | 效果                              |
-|---------------------------|----------------------------------------|-----------------------------------|
-|watermark_left_logo|normal|![1](images/1.jpeg)|
-|watermark_right_logo|normal(Logo 居右)|![2](images/2.jpeg)|
-|dark_watermark_left_logo|normal(黑红配色)|![3](images/3.jpeg)|
-|dark_watermark_right_logo|normal(黑红配色，Logo 居右)|![4](images/4.jpeg)|
-|custom_watermark|normal(自定义配置)|![5](images/5.jpeg)|
-|square|1:1填充|![6](images/6.jpeg)|
-|simple|简洁|![7](images/7.jpeg)|
-|background_blur|背景模糊|![8](images/8.jpeg)|
-|background_blur_with_white_border|背景模糊+白框|![9](images/9.jpeg)|
-
-</details>
-
-## 常见问题
-
-### 运行 `pip install` 时提示 `command not found`
-
-**可能是因为没有安装 Python3**，可以通过以下几种方式安装 Python3。
-
-1. 使用 Homebrew 安装。
-
-   Homebrew 是 Mac 上的软件包管理器，可以轻松地安装许多应用程序和服务。
-
-   - 如果你已经安装了 `brew`，打开终端并输入以下命令来安装 Python3：
-
-     ```shell
-     brew install python3
-     ```
-
-     如果这条命令提示 `command not found`，代表你没有安装 `brew`，跳转下一步。
-
-    - 如果你没有安装 `brew`，打开终端并输入以下命令来安装 Homebrew：
-
-      ```shell
-      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-      ```
-
-      然后输入以下命令来安装 Python3：
-
-      ```shell
-      brew install python3
-      ```
-
-2. 使用 dmg 包安装
-
-   你可以从 [Python 官网](https://www.python.org/downloads/macos/) 下载 Python3 的安装包，选择 Stable Release 下的任一版本即可，推荐 `3.10.11`，然后打开下载好的安装包按照提示安装即可。
-
-**验证安装**
-
-安装完成后，可以使用以下命令来验证 Python3 是否正确安装：
-
-```shell
-python3 --version
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-gui.txt
+.\.venv\Scripts\python semi_utils_gui.py
+# 构建 onedir：
+.\.venv\Scripts\python -m PyInstaller --noconfirm --clean SemiUtils.spec
 ```
 
-此命令将返回已安装的 Python3 版本号。
+`PyInstaller` 只生成 `dist\Semi-Utils\` 里的 `Semi-Utils.exe` 与 `_internal\`。发布时还要把同层的 `config.yaml`、`fonts/`、`logos/`、`exiftool/`、`input/`、`output/`、许可证与 docs 放到 exe 旁边；仓库 Release 里的 zip 已按此装配好。
 
-## 特别感谢
+新增的代码在 `gui/`：`runtime.py`（路径/日志）、`engine.py`（设置、实时预览、批处理、视频）、`widgets.py`（自绘控件）、`main_window.py`（两个页面）、`style.py`（界面样式）、`main.py`（入口）。`SemiUtils.spec` 是 onedir 打包配置，`semi_utils_gui.py` 是入口脚本。
 
-![JetBrains](https://resources.jetbrains.com/storage/products/company/brand/logos/jb_beam.png)
+## 许可、署名与隐私
 
-感谢 [JetBrains](https://jb.gg/OpenSourceSupport) 为本项目提供的开源许可。
-
-## 许可证
-
-Semi-Utils 的发布基于 [Apache License 2.0](LICENSE).
-
-Semi-Utils 引用了 [exiftool](https://exiftool.org/)，其发布基于 [GPL v1 + Artistic License 2.0](https://exiftool.org/#license)。
-
-## 关于
-
-[![Stargazers over time](https://starchart.cc/leslievan/semi-utils.svg)](https://starchart.cc/leslievan/semi-utils)
+- 上游 [leslievan/semi-utils](https://github.com/leslievan/semi-utils) 与本衍生版均以 **Apache License 2.0** 发布，完整许可见 [LICENSE](LICENSE)。
+- 原始版权归原作者 leslievan 及贡献者；新增 GUI、打包适配与文档的改动 © 2026 shijie101。详见 [NOTICE](NOTICE)。
+- 第三方组件（Qt/PySide6、Python、ExifTool、字体、品牌 Logo 等）的版权和许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [licenses/](licenses/)；各品牌 Logo 是相应权利人的商标。
+- 本项目是**非官方**衍生版，与 leslievan 没有隶属或背书关系。
+- 程序在本机离线处理照片，不上传图片、不内置遥测；本项目构建和公开的发布物不含个人路径或本机用户名。

@@ -1,0 +1,17 @@
+Semi-Utils Desktop (unofficial v1 GUI fork)
+Copyright 2026 shijie101
+
+This repository is a modified version of Semi-Utils:
+  https://github.com/leslievan/semi-utils
+Copyright leslievan and Semi-Utils contributors.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The original upstream v1 source files and assets are preserved. Changes for this
+unofficial GUI edition include: a PySide6 desktop interface, real-time preview,
+batch progress reporting, a video page using the original FFmpeg workflow,
+packaging for Windows, and licensing documentation. The upstream author does
+not endorse this fork.
+
+The original project is licensed under the Apache License 2.0. Additional
+third-party components and their license texts are listed in
+THIRD_PARTY_NOTICES.md and under licenses/.
